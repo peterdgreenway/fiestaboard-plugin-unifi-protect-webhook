@@ -1,0 +1,87 @@
+{
+  "id": "unifi_protect_webhook",
+  "name": "UniFi Protect Webhook",
+  "version": "1.1.0",
+  "description": "Receive UniFi Protect Alarm Manager webhooks and display the alarm message on your Vestaboard. Supports a shared-secret token for authentication.",
+  "author": "Community",
+  "icon": "shield-alert",
+  "category": "home",
+  "supports_triggers": true,
+  "fiestaboard_version": ">=9.5.0",
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "secret_token": {
+        "type": "string",
+        "title": "Webhook Secret Token",
+        "description": "Shared secret required on every webhook. Generate a long random string (see SETUP.md). UniFi Protect must send it as header X-Webhook-Token. Leave empty only on a fully private LAN (any request will be accepted).",
+        "ui:widget": "password"
+      },
+      "default_duration_seconds": {
+        "type": "integer",
+        "title": "Default display duration (seconds)",
+        "description": "How long the alarm page stays on the board after a webhook (unless cleared sooner).",
+        "default": 120,
+        "minimum": 15,
+        "maximum": 3600
+      },
+      "priority": {
+        "type": "string",
+        "title": "Trigger priority",
+        "description": "Higher priority interrupts lower-priority content.",
+        "enum": ["normal", "high", "urgent"],
+        "default": "urgent"
+      },
+      "message_template": {
+        "type": "string",
+        "title": "Message template",
+        "description": "Text shown on the board. Placeholders: {name}, {key}, {device}, {source}.",
+        "default": "ALARM: {name}",
+        "ui:widget": "textarea"
+      }
+    },
+    "required": []
+  },
+  "variables": {
+    "simple": [
+      "alarm_name",
+      "trigger_key",
+      "device",
+      "source",
+      "timestamp",
+      "message",
+      "last_received"
+    ]
+  },
+  "max_lengths": {
+    "alarm_name": 22,
+    "trigger_key": 15,
+    "device": 15,
+    "source": 15,
+    "timestamp": 20,
+    "message": 66,
+    "last_received": 20
+  },
+  "teaser": "{63}PROTECT ALARM",
+  "previews": [
+    {
+      "device_type": "note",
+      "rows": [
+        "{63}  ALARM  ",
+        "Motion Detected",
+        "Front Door Cam"
+      ]
+    },
+    {
+      "device_type": "flagship",
+      "rows": [
+        "{63}  UNIFI PROTECT ALARM  ",
+        "                    ",
+        "  Motion Detected   ",
+        "  Device: Front Door ",
+        "                    ",
+        "  14:32:05          "
+      ]
+    }
+  ]
+}
