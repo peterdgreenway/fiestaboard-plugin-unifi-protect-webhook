@@ -90,18 +90,20 @@ class UnifiProtectWebhookPlugin(PluginBase):
             .replace("{device}", device or "")
             .replace("{source}", source or "")
         )
-        # Vestaboard is uppercase-only; keep it short
-        message = message.upper().strip()[:66]
+        # Fit the narrowest board (Note = 15 tiles). Flagship pages can still
+        # use longer multi-line layouts via template variables if desired.
+        max_w = 15
+        message = message.upper().strip()[:max_w]
 
-        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
         self._last = {
-            "alarm_name": (alarm_name or "")[:22],
-            "trigger_key": (trigger_key or "")[:15],
-            "device": (device or "")[:15],
-            "source": (source or "")[:15],
-            "timestamp": ts,
+            "alarm_name": (alarm_name or "")[:max_w],
+            "trigger_key": (trigger_key or "")[:max_w],
+            "device": (device or "")[:max_w],
+            "source": (source or "")[:max_w],
+            "timestamp": (ts or "")[:max_w],
             "message": message,
-            "last_received": now_iso,
+            "last_received": now_iso[:max_w],
         }
 
         duration = int((self.config or {}).get("default_duration_seconds") or 120)

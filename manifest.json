@@ -1,7 +1,7 @@
 {
   "id": "unifi_protect_webhook",
   "name": "UniFi Protect Webhook",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Receive UniFi Protect Alarm Manager webhooks and display the alarm message on your Vestaboard. Supports a shared-secret token for authentication.",
   "author": "Community",
   "icon": "shield-alert",
@@ -35,7 +35,7 @@
       "message_template": {
         "type": "string",
         "title": "Message template",
-        "description": "Text shown on the board. Placeholders: {name}, {key}, {device}, {source}.",
+        "description": "Text shown on the board. Placeholders: {name}, {key}, {device}, {source}. Keep short for Note (15 cols).",
         "default": "ALARM: {name}",
         "ui:widget": "textarea"
       }
@@ -54,20 +54,20 @@
     ]
   },
   "max_lengths": {
-    "alarm_name": 22,
+    "alarm_name": 15,
     "trigger_key": 15,
     "device": 15,
     "source": 15,
-    "timestamp": 20,
-    "message": 66,
-    "last_received": 20
+    "timestamp": 15,
+    "message": 15,
+    "last_received": 15
   },
   "teaser": "{63}PROTECT ALARM",
   "previews": [
     {
       "device_type": "note",
       "rows": [
-        "{63}  ALARM  ",
+        "{63}   ALARM   ",
         "Motion Detected",
         "Front Door Cam"
       ]
@@ -75,12 +75,12 @@
     {
       "device_type": "flagship",
       "rows": [
-        "{63}  UNIFI PROTECT ALARM  ",
+        "{63}  PROTECT ALARM  ",
         "                    ",
         "  Motion Detected   ",
-        "  Device: Front Door ",
+        "  Front Door Camera ",
         "                    ",
-        "  14:32:05          "
+        "     14:32:05       "
       ]
     }
   ]
